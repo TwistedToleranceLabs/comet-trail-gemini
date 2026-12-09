@@ -1,4 +1,4 @@
-# Photo Credits & Licensing — Comet Trail Cycles (Round 2 Concept)
+# Photo Credits & Licensing — Comet Trail Cycles (Concept Preview)
 
 All photographs were sourced from Wikimedia Commons under verified open licenses, visually inspected, resized/compressed locally into `images/` (WebP, <= 250 KB each), and served without hotlinking. None are copied from comettrailcycles.com.
 

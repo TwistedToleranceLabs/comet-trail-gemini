@@ -17,6 +17,7 @@
   --pine-soft: #e3efe9;
 
   --ember: #c74316;
+  --ember-text: #b5380f; /* WCAG AA >= 5:1 text links on cream, stone & white */
   --ember-hover: #a7350e;
   --ember-active: #8d2b0a;
   --starlight: #f2b84b; /* Graphic & dark-surface focus/accent only */
@@ -119,6 +120,10 @@ a {
   text-underline-offset: 3px;
 }
 
+a[href^='tel:'] {
+  white-space: nowrap;
+}
+
 button {
   font: inherit;
   color: inherit;
@@ -168,6 +173,11 @@ button {
 
 .section {
   padding-block: var(--space-9);
+  scroll-margin-top: 84px;
+}
+
+#visit {
+  scroll-margin-top: 96px;
 }
 
 .section--cream {
@@ -191,7 +201,7 @@ button {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--pine);
-  margin-bottom: var(--space-3);
+  margin-bottom: 0.625rem;
 }
 
 .eyebrow--light {
@@ -218,7 +228,7 @@ button {
 }
 
 .text-link {
-  color: var(--ember);
+  color: var(--ember-text);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -226,7 +236,7 @@ button {
 }
 
 .text-link:hover {
-  color: var(--ember-hover);
+  color: var(--ember-active);
 }
 
 /* ==========================================================================
@@ -303,14 +313,14 @@ button {
 }
 
 .btn-ghost-light {
-  background-color: rgba(16, 38, 30, 0.35);
-  border-color: rgba(251, 248, 241, 0.65);
+  background-color: rgba(16, 38, 30, 0.52);
+  border-color: rgba(251, 248, 241, 0.72);
   color: #ffffff;
   backdrop-filter: blur(4px);
 }
 
 .btn-ghost-light:hover {
-  background-color: rgba(251, 248, 241, 0.16);
+  background-color: rgba(251, 248, 241, 0.18);
   border-color: #ffffff;
   transform: translateY(-1px);
 }
@@ -438,6 +448,16 @@ button {
   border: 1.5px solid var(--border-strong);
   border-radius: var(--radius-sm);
   background: transparent;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s var(--ease-out);
+}
+
+.nav-toggle:hover {
+  border-color: var(--ink);
+  background-color: rgba(21, 37, 30, 0.05);
+}
+
+.nav-toggle:active {
+  transform: scale(0.96);
 }
 
 .nav-toggle__bars {
@@ -675,7 +695,7 @@ button {
 }
 
 /* ==========================================================================
-   BAND 2: RENTALS — Photo Cards + Compact Rate Check Bar
+   BAND 2: RENTALS — Crisp Scannable Rates (Walk-In vs. Call Ahead)
    ========================================================================== */
 .section-intro {
   display: grid;
@@ -721,7 +741,7 @@ button {
 }
 
 .rental-card:hover .rental-card__media img {
-  transform: scale(1.035);
+  transform: scale(1.03);
 }
 
 .rental-card__body {
@@ -736,7 +756,7 @@ button {
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-4);
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-2);
 }
 
 .rental-card__title {
@@ -760,9 +780,21 @@ button {
   max-width: 48ch;
 }
 
+.rate-block {
+  margin-bottom: var(--space-5);
+}
+
+.rate-block__label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pine);
+  margin-bottom: var(--space-2);
+}
+
 .rate-list {
   border-top: 1px solid var(--border-subtle);
-  margin-bottom: var(--space-6);
 }
 
 .rate-list__row {
@@ -775,149 +807,66 @@ button {
 }
 
 .rate-list__row dt {
-  color: var(--ink-muted);
-  font-size: 0.96rem;
+  color: var(--ink);
+  font-size: 0.98rem;
+  font-weight: 500;
 }
 
 .rate-list__row dd {
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.4rem;
   font-weight: 700;
   color: var(--ink);
 }
 
-.rate-list__row dd.rate-list__call {
-  font-family: var(--font-body);
-  font-size: 0.96rem;
-  font-weight: 700;
-  color: var(--pine);
-}
-
-.rental-card__foot {
+.rental-card__bottom {
   margin-top: auto;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-
-.rental-card__hint {
-  font-size: 0.88rem;
-  color: var(--ink-muted);
-}
-
-/* Compact Inline Quick Rate Estimator */
-.rate-bar {
-  margin-top: var(--space-6);
-  padding: var(--space-5) var(--space-6);
-  background-color: var(--surface-stone);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-6);
-}
-
-.rate-bar__controls {
-  display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-}
-
-.rate-bar__top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   gap: var(--space-4);
 }
 
-.rate-bar__title {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.bike-switch {
-  display: inline-flex;
-  background-color: rgba(21, 37, 30, 0.08);
-  padding: 3px;
+.rate-multiday {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 0.85rem var(--space-4);
+  background-color: var(--surface-stone);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
 }
 
-.bike-switch__btn {
-  border: none;
-  background: transparent;
-  padding: 0.38rem 0.85rem;
-  border-radius: 6px;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--ink-muted);
-  transition: background-color 0.16s ease, color 0.16s ease;
-}
-
-.bike-switch__btn[aria-pressed='true'] {
-  background-color: var(--surface-white);
-  color: var(--ink);
-  box-shadow: 0 1px 4px rgba(16, 38, 30, 0.12);
-}
-
-.duration-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.duration-btn {
-  min-height: 36px;
-  padding: 0.35rem 0.8rem;
-  border-radius: 6px;
-  border: 1px solid var(--border-strong);
-  background-color: var(--surface-white);
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--ink);
-  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
-}
-
-.duration-btn:hover {
-  border-color: var(--pine);
-}
-
-.duration-btn[aria-pressed='true'] {
-  background-color: var(--pine);
-  border-color: var(--pine);
-  color: #ffffff;
-}
-
-.rate-bar__result {
-  display: flex;
-  align-items: center;
-  gap: var(--space-5);
-  flex-shrink: 0;
-}
-
-.rate-bar__readout {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  text-align: right;
-}
-
-.rate-bar__amount {
-  font-family: var(--font-display);
-  font-size: 1.85rem;
+.rate-multiday__title {
+  font-size: 0.92rem;
   font-weight: 700;
-  line-height: 1.05;
   color: var(--ink);
+  line-height: 1.3;
 }
 
-.rate-bar__summary {
-  margin-top: 0.2rem;
-  font-size: 0.86rem;
+.rate-multiday__note {
+  font-size: 0.84rem;
   color: var(--ink-muted);
+  line-height: 1.35;
+}
+
+.rate-multiday__phone {
+  flex-shrink: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ember-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  transition: color 0.16s ease;
+}
+
+.rate-multiday__phone:hover {
+  color: var(--ember-active);
+}
+
+.rental-card__foot {
+  display: flex;
 }
 
 /* ==========================================================================
@@ -1019,20 +968,24 @@ button {
 }
 
 .waypoint-btn {
-  min-height: 36px;
-  padding: 0.35rem 0.8rem;
+  min-height: 38px;
+  padding: 0.38rem 0.85rem;
   border-radius: 6px;
   border: 1px solid rgba(251, 248, 241, 0.24);
   background: transparent;
   color: var(--ink-on-dark-muted);
   font-size: 0.86rem;
   font-weight: 600;
-  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.14s var(--ease-out);
 }
 
 .waypoint-btn:hover {
   border-color: var(--starlight);
   color: #ffffff;
+}
+
+.waypoint-btn:active {
+  transform: scale(0.97);
 }
 
 .waypoint-btn[aria-pressed='true'] {
@@ -1042,19 +995,23 @@ button {
 }
 
 .replay-btn {
-  min-height: 36px;
-  padding: 0.35rem 0.85rem;
+  min-height: 38px;
+  padding: 0.38rem 0.9rem;
   border-radius: 6px;
   border: 1px solid rgba(242, 184, 75, 0.55);
   background: transparent;
   color: var(--starlight);
   font-size: 0.86rem;
   font-weight: 700;
-  transition: background-color 0.16s ease, color 0.16s ease;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.14s var(--ease-out);
 }
 
 .replay-btn:hover {
   background-color: rgba(242, 184, 75, 0.14);
+}
+
+.replay-btn:active {
+  transform: scale(0.97);
 }
 
 .trail-map__stage {
@@ -1070,7 +1027,7 @@ button {
 }
 
 .beacon-pulse {
-  transform-origin: 372px 114px;
+  transform-origin: 372px 122px;
   animation: beaconPulse 2.8s ease-out infinite;
 }
 
@@ -1101,13 +1058,13 @@ button {
 }
 
 /* ==========================================================================
-   BAND 4: SHOP, SERVICES & BRANDS — Authentic Storefront + Editorial List
+   BAND 4: SHOP, SERVICES & BRANDS — Authentic Storefront + Plain Facts
    ========================================================================== */
 .shop-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: var(--space-7);
-  align-items: start;
+  align-items: center;
 }
 
 .shop-photos {
@@ -1140,46 +1097,14 @@ button {
   gap: var(--space-4);
 }
 
-.shop-content__lead {
-  margin-top: var(--space-4);
-  color: var(--ink-muted);
-  max-width: 56ch;
-}
-
-.service-list {
-  list-style: none;
-  padding: 0;
+.services-block {
   margin-top: var(--space-6);
+  padding-block: var(--space-5);
   border-top: 1px solid var(--border-subtle);
-}
-
-.service-list__item {
-  display: grid;
-  grid-template-columns: 108px 1fr;
-  gap: var(--space-4);
-  align-items: baseline;
-  padding-block: 0.88rem;
   border-bottom: 1px solid var(--border-subtle);
 }
 
-.service-list__name {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--pine);
-}
-
-.service-list__detail {
-  color: var(--ink-muted);
-  font-size: 0.96rem;
-}
-
-.brands-block {
-  margin-top: var(--space-6);
-  padding-top: var(--space-5);
-}
-
-.brands-block__label {
+.shop-sublabel {
   font-family: var(--font-body);
   font-size: 0.82rem;
   font-weight: 700;
@@ -1189,12 +1114,34 @@ button {
   margin-bottom: var(--space-3);
 }
 
+.service-plain-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem var(--space-5);
+}
+
+.service-plain-list li {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 700;
+  color: var(--pine);
+  font-variation-settings: 'SOFT' 50;
+}
+
+.brands-block {
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
 .brands-list {
   list-style: none;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.65rem var(--space-5);
+  gap: 0.55rem var(--space-5);
 }
 
 .brands-list li {
@@ -1204,6 +1151,13 @@ button {
   color: var(--ink);
   letter-spacing: -0.015em;
   font-variation-settings: 'SOFT' 50;
+}
+
+.shop-contact-note {
+  margin-top: var(--space-5);
+  font-size: 0.96rem;
+  color: var(--ink-muted);
+  max-width: 52ch;
 }
 
 /* ==========================================================================
@@ -1418,22 +1372,6 @@ button {
     gap: var(--space-6);
   }
 
-  .rate-bar {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .rate-bar__result {
-    justify-content: space-between;
-    padding-top: var(--space-4);
-    border-top: 1px solid var(--border-subtle);
-  }
-
-  .rate-bar__readout {
-    align-items: flex-start;
-    text-align: left;
-  }
-
   .footer-top {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1520,31 +1458,10 @@ button {
     padding: var(--space-5);
   }
 
-  .rental-card__foot {
+  .rate-multiday {
     flex-direction: column;
-    align-items: stretch;
-  }
-
-  .rental-card__foot .btn {
-    width: 100%;
-  }
-
-  .rental-card__hint {
-    text-align: center;
-  }
-
-  .rate-bar {
-    padding: var(--space-5);
-  }
-
-  .rate-bar__result {
-    flex-direction: column;
-    align-items: stretch;
-    gap: var(--space-4);
-  }
-
-  .rate-bar__result .btn {
-    width: 100%;
+    align-items: flex-start;
+    gap: var(--space-2);
   }
 
   .trail-facts {
@@ -1560,7 +1477,6 @@ button {
     justify-content: space-between;
   }
 
-  .service-list__item,
   .visit-details__row {
     grid-template-columns: 1fr;
     gap: 0.25rem;
